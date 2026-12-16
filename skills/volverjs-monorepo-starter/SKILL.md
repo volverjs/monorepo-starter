@@ -26,7 +26,7 @@ the inputs, run it, handle what it reports and bring the project up.
 ## 1. Check the machine
 
 ```bash
-node --version   # 24.12 or newer, or 22.20 or newer
+node --version   # Prefer Node.js 26 LTS. Supported: ^24.15.0 || >=26.0.0.
 pnpm --version   # any: the template's packageManager version is fetched automatically
 git --version
 docker info --format '{{.ServerVersion}}'   # the local database and the integration tests

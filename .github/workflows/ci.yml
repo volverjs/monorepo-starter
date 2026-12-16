@@ -1,0 +1,41 @@
+name: Verify
+
+on:
+    pull_request:
+    push:
+        branches: [main, develop]
+
+permissions:
+    contents: read
+
+jobs:
+    verify:
+        runs-on: ubuntu-latest
+        timeout-minutes: 30
+        strategy:
+            fail-fast: false
+            matrix:
+                node-version: [24, 26]
+        services:
+            postgres:
+                image: postgres:18
+                env:
+                    POSTGRES_PASSWORD: postgres
+                ports:
+                    - 5432:5432
+                options: >-
+                    --health-cmd "pg_isready -U postgres"
+                    --health-interval 5s --health-timeout 5s --health-retries 10
+        steps:
+            - uses: actions/checkout@v7
+            - uses: pnpm/action-setup@v6
+            - uses: actions/setup-node@v7
+              with:
+                  node-version: ${{ matrix.node-version }}
+                  cache: pnpm
+            - run: pnpm install --frozen-lockfile
+            - run: BETTER_AUTH_SECRET="$(openssl rand -hex 32)" pnpm verify
+              env:
+                  DATABASE_URL: postgresql://postgres:postgres@127.0.0.1:5432/postgres
+                  TEST_DATABASE_URL: postgresql://postgres:postgres@127.0.0.1:5432/ci_test
+                  NX_NO_CLOUD: 'true'
