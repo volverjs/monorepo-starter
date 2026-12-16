@@ -73,7 +73,9 @@ node <this skill's directory>/scripts/scaffold.mjs \
 ```
 
 - The template comes from GitHub (`main`). Inside a checkout of the template, or to scaffold
-  from a branch, pass `--from <path>` or `--from <git url> --ref <branch>`.
+  from a branch, pass `--from <path>` or `--from <git url> --ref <branch>`. The Node.js check
+  in step 1 applies to the generator. For the generated project, follow the selected template's
+  `engines.node` and use `nvm use` only if the project includes `.nvmrc`.
 - `node scaffold.mjs --help` lists every option.
 - It takes a few minutes: it installs the dependencies, replaces the migration history with one
   `0000_init.sql`, starts the project's Postgres with `docker compose` (the integration tests

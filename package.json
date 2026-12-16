@@ -15,7 +15,7 @@
         "test": "nx run-many --targets=test",
         "verify": "pnpm deps:duplicates && node --test .claude/hooks/guard.test.mjs && pnpm lint && nx run-many --targets=typecheck,test,build && pnpm scaffold:check",
         "deps:duplicates": "node scripts/lockfile-duplicates.mjs",
-        "scaffold:check": "node skills/volverjs-monorepo-starter/scripts/scaffold.mjs --check",
+        "scaffold:check": "node skills/volverjs-monorepo-starter/scripts/scaffold.mjs --check && node --test skills/volverjs-monorepo-starter/scripts/scaffold.test.mjs",
         "graph": "nx graph",
         "frontend:dev": "nx run frontend:dev",
         "frontend:build-staging": "nx run frontend:build-staging",

@@ -260,6 +260,7 @@ function editJson(relative, edit) {
     const data = JSON.parse(read(relative))
     edit(data)
     write(relative, JSON.stringify(data, null, 4) + '\n')
+    return data
 }
 
 function run(command, commandArgs, options = {}) {
@@ -326,11 +327,14 @@ step(`removed the template-only files: ${TEMPLATE_ONLY.join(', ')}`)
 
 // ---------------------------------------------------------------- 2. names and settings
 
-editJson('package.json', (pkg) => {
+const project = editJson('package.json', (pkg) => {
     if (pkg.name !== '@volverjs/monorepo-starter') {
         fail(`template changed: the root package is "${pkg.name}". Update scripts/scaffold.mjs.`)
     }
-    if (args.check && pkg.engines?.node !== NODE_RANGE) {
+    if (typeof pkg.engines?.node !== 'string' || !pkg.engines.node.trim()) {
+        fail('template changed: missing engines.node in package.json')
+    }
+    if (args.check && pkg.engines.node !== NODE_RANGE) {
         fail('template changed: align the Node.js version check with engines.node in package.json')
     }
     pkg.name = packageName
@@ -387,6 +391,9 @@ stripStarterOnly('AGENTS.md')
 stripStarterOnly('CLAUDE.md')
 step('AGENTS.md and CLAUDE.md rewritten for the project')
 
+const nvmHint = fs.existsSync(file('.nvmrc')) && read('.nvmrc').trim()
+    ? ' Run `nvm use` to select the development version in `.nvmrc`.'
+    : ''
 write(
     'README.md',
     `# ${title}
@@ -395,7 +402,7 @@ ${intro}
 
 ## Requirements
 
-- [Node.js](https://nodejs.org/) \`${NODE_RANGE}\`. Use Node.js 26 LTS for development (\`nvm use\`).
+- [Node.js](https://nodejs.org/) \`${project.engines.node}\`.${nvmHint}
 - [pnpm](https://pnpm.io/): the version in \`packageManager\` is fetched automatically
 - [Docker](https://www.docker.com/) for the local database, which the integration tests use too
 
