@@ -38,7 +38,9 @@ node scripts/scaffold.mjs --dir ../acme-portal --title "Acme Portal" --descripti
 ```text
 volverjs-monorepo-starter/
 ├── SKILL.md                  workflow
-├── scripts/scaffold.mjs      the deterministic steps, no dependency
+├── scripts/
+│   ├── scaffold.mjs          the deterministic steps, no dependency
+│   └── scaffold.test.mjs     checks generation from other template revisions
 └── references/
     └── after-scaffold.md     brand, sign-in, email, deploy, removing the sample
 ```

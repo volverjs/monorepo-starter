@@ -61,8 +61,8 @@ failure that already happened once.
 
 ## Local setup
 
-Prerequisites: Node.js 24.12 or newer (22.20 or newer on the 22 line), pnpm (the version in `packageManager`
-is fetched automatically), Docker.
+Prerequisites: Node.js `^24.15.0 || >=26.0.0`, pnpm (the version in `packageManager` is fetched
+automatically) and Docker. Use Node.js 26 LTS for development (`nvm use`).
 
 ```bash
 docker compose up -d postgres   # Postgres 18 (PgAdmin too: docker compose up -d)
