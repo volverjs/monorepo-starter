@@ -32,9 +32,9 @@
         "auth:generate-schema": "nx run auth:generate-schema"
     },
     "dependencies": {
-        "@volverjs/data": "2.0.5",
+        "@volverjs/data": "3.0.0",
         "@volverjs/form-vue": "1.1.11",
-        "@volverjs/query-vue": "2.1.1",
+        "@volverjs/query-vue": "2.3.0",
         "@volverjs/ui-vue": "0.0.33",
         "@volverjs/zod-vue-i18n": "0.0.10",
         "@vueuse/core": "^15.1.0",
