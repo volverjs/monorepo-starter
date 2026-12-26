@@ -12,8 +12,12 @@ allowBuilds:
     protobufjs: true
     sharp: true
     vue-demi: true
+# Fixed releases of transitive packages with known vulnerabilities. Drop a line
+# once `pnpm audit` stays clean without it.
 overrides:
     '@esbuild-kit/core-utils>esbuild': ^0.25.12
     'glob@10 || 11': ^14.0.6
     'minimatch@>=11 <11.0.10': ^11.0.10
     'css-what@7': ^8.1.0
+    'domutils@3': ^4.1.2
+    'parse5@7': ^8.1.1
