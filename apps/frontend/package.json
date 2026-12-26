@@ -27,13 +27,13 @@
         "style": "workspace:*"
     },
     "devDependencies": {
-        "@vitejs/plugin-vue": "^6.1.1",
+        "@vitejs/plugin-vue": "^6.1.2",
         "tsconfig": "workspace:*",
         "unplugin-vue-components": "^32.1.0",
         "vite-plugin-pwa": "^2.0.0",
         "vite-plugin-stylelint": "^7.0.0",
         "vite-plugin-webfont-dl": "^3.14.1",
-        "vue-tsc": "^3.4.1",
+        "vue-tsc": "^3.4.4",
         "workbox-window": "^7.4.1"
     }
 }
