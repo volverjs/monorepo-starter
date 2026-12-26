@@ -7,7 +7,7 @@
 //
 // Every edit asserts that the text it changes is still in the template. When the template
 // moves on, the script stops and names the edit that no longer applies, instead of producing
-// a project that is renamed halfway. No dependency: Node.js 24.12, or 22.20, or newer.
+// a project that is renamed halfway. This script runs before dependencies are installed.
 import { execFileSync, spawnSync } from 'node:child_process'
 import { randomBytes } from 'node:crypto'
 import fs from 'node:fs'
@@ -105,12 +105,12 @@ if (args.help) {
     process.exit(0)
 }
 
-// The generated project needs what its dependencies declare (vite-plugin-mkcert and undici
-// on the 22 line, a native binary of the 24 line): stop here rather than halfway through
-// the install.
+// The standalone skill cannot import semver or read the template before cloning it.
+const NODE_RANGE = '^24.15.0 || >=26.0.0'
 const [nodeMajor, nodeMinor] = process.versions.node.split('.').map(Number)
-if (nodeMajor < 22 || (nodeMajor === 22 && nodeMinor < 20) || (nodeMajor === 24 && nodeMinor < 12)) {
-    fail(`Node.js ${process.versions.node} is too old: use 24.12 or newer (or 22.20 or newer)`)
+const supportedNode = (nodeMajor === 24 && nodeMinor >= 15) || nodeMajor >= 26
+if (!supportedNode) {
+    fail(`Unsupported Node.js ${process.versions.node}: use Node.js 26 LTS (supported: ${NODE_RANGE})`)
 }
 
 if (args.check) {
@@ -260,6 +260,7 @@ function editJson(relative, edit) {
     const data = JSON.parse(read(relative))
     edit(data)
     write(relative, JSON.stringify(data, null, 4) + '\n')
+    return data
 }
 
 function run(command, commandArgs, options = {}) {
@@ -326,9 +327,15 @@ step(`removed the template-only files: ${TEMPLATE_ONLY.join(', ')}`)
 
 // ---------------------------------------------------------------- 2. names and settings
 
-editJson('package.json', (pkg) => {
+const project = editJson('package.json', (pkg) => {
     if (pkg.name !== '@volverjs/monorepo-starter') {
         fail(`template changed: the root package is "${pkg.name}". Update scripts/scaffold.mjs.`)
+    }
+    if (typeof pkg.engines?.node !== 'string' || !pkg.engines.node.trim()) {
+        fail('template changed: missing engines.node in package.json')
+    }
+    if (args.check && pkg.engines.node !== NODE_RANGE) {
+        fail('template changed: align the Node.js version check with engines.node in package.json')
     }
     pkg.name = packageName
     pkg.description = description
@@ -384,6 +391,9 @@ stripStarterOnly('AGENTS.md')
 stripStarterOnly('CLAUDE.md')
 step('AGENTS.md and CLAUDE.md rewritten for the project')
 
+const nvmHint = fs.existsSync(file('.nvmrc')) && read('.nvmrc').trim()
+    ? ' Run `nvm use` to select the development version in `.nvmrc`.'
+    : ''
 write(
     'README.md',
     `# ${title}
@@ -392,7 +402,7 @@ ${intro}
 
 ## Requirements
 
-- [Node.js](https://nodejs.org/) 24.12 or newer (22.20 or newer on the 22 line)
+- [Node.js](https://nodejs.org/) \`${project.engines.node}\`.${nvmHint}
 - [pnpm](https://pnpm.io/): the version in \`packageManager\` is fetched automatically
 - [Docker](https://www.docker.com/) for the local database, which the integration tests use too
 

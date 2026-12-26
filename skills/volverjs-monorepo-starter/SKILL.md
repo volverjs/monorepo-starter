@@ -26,7 +26,7 @@ the inputs, run it, handle what it reports and bring the project up.
 ## 1. Check the machine
 
 ```bash
-node --version   # 24.12 or newer, or 22.20 or newer
+node --version   # Prefer Node.js 26 LTS. Supported: ^24.15.0 || >=26.0.0.
 pnpm --version   # any: the template's packageManager version is fetched automatically
 git --version
 docker info --format '{{.ServerVersion}}'   # the local database and the integration tests
@@ -73,7 +73,9 @@ node <this skill's directory>/scripts/scaffold.mjs \
 ```
 
 - The template comes from GitHub (`main`). Inside a checkout of the template, or to scaffold
-  from a branch, pass `--from <path>` or `--from <git url> --ref <branch>`.
+  from a branch, pass `--from <path>` or `--from <git url> --ref <branch>`. The Node.js check
+  in step 1 applies to the generator. For the generated project, follow the selected template's
+  `engines.node` and use `nvm use` only if the project includes `.nvmrc`.
 - `node scaffold.mjs --help` lists every option.
 - It takes a few minutes: it installs the dependencies, replaces the migration history with one
   `0000_init.sql`, starts the project's Postgres with `docker compose` (the integration tests

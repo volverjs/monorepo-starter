@@ -64,7 +64,7 @@ whole verification and brings the app up.
 
 ### With the script
 
-The skill's script works on its own too (Node.js 24.12, or 22.20, or newer):
+The skill's script also works on its own with Node.js `^24.15.0 || >=26.0.0`:
 
 ```bash
 git clone --depth 1 https://github.com/volverjs/monorepo-starter.git
@@ -84,8 +84,8 @@ settings in `apps/frontend/.env`, the database name in `apps/backend/.env` and
 
 ## Getting started
 
-Requirements: [Node.js](https://nodejs.org/) 24.12 or newer (22.20 or newer on the 22 line), [pnpm](https://pnpm.io/),
-[Docker](https://www.docker.com/).
+Requirements: [Node.js](https://nodejs.org/) `^24.15.0 || >=26.0.0`, [pnpm](https://pnpm.io/)
+and [Docker](https://www.docker.com/). Use Node.js 26 LTS for development (`nvm use`).
 
 ```bash
 docker compose up -d
