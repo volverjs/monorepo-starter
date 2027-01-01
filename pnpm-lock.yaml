@@ -183,8 +183,9 @@ settings:
 
 overrides:
   '@esbuild-kit/core-utils>esbuild': ^0.25.12
-  glob@10 || 11 || 14: ^15.0.5
+  glob@10 || 11 || 14: ^15.0.14
   minimatch@>=11 <11.0.25: ^11.0.25
+  '@isaacs/nonrecursive-glob-match@<1.1.11': ^1.1.11
   css-what@7: ^8.1.0
   domutils@3: ^4.1.2
   parse5@7: ^8.1.1
@@ -1842,9 +1843,6 @@ packages:
         optional: true
       vue-i18n:
         optional: true
-
-  '@isaacs/nonrecursive-glob-match@1.1.0':
-    resolution: {integrity: sha512-GPm/Dbvk5RLmhRnxXIa7nTpK0xtl4E0wj0MslsuNiJ1FIROU+2+9lgUC/dgF7Ey4QCWhfEsgxilMRMCdHPfDfw==}
 
   '@isaacs/nonrecursive-glob-match@1.1.14':
     resolution: {integrity: sha512-eqjzNmPw1AyLqUOgS+CPLPCYk05vmZ1yXZeUg+Mv0Fg2YTCtPWVT87/Mf9Ybmhdvp4MSpUQofsme45w6pj+p9Q==}
@@ -7271,8 +7269,6 @@ snapshots:
       vue: 3.5.48(typescript@6.0.3)
       vue-i18n: 11.7.3(vue@3.5.48(typescript@6.0.3))
 
-  '@isaacs/nonrecursive-glob-match@1.1.0': {}
-
   '@isaacs/nonrecursive-glob-match@1.1.14': {}
 
   '@jest/diff-sequences@30.3.0': {}
@@ -9998,7 +9994,7 @@ snapshots:
       '@emnapi/core': 1.11.3
       '@emnapi/runtime': 1.11.3
       '@emnapi/wasi-threads': 1.2.3
-      '@isaacs/nonrecursive-glob-match': 1.1.0
+      '@isaacs/nonrecursive-glob-match': 1.1.14
       '@jest/diff-sequences': 30.3.0
       '@napi-rs/wasm-runtime': 1.2.7(@emnapi/core@1.11.3)(@emnapi/runtime@1.11.3)
       '@tybys/wasm-util': 0.10.3
