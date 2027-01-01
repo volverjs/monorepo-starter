@@ -150,9 +150,13 @@ export default defineConfig(({ command, mode }) => {
             }),
 
             // https://github.com/feat-agency/vite-plugin-webfont-dl
-            webfontDownload([
-                'https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap',
-            ]),
+            webfontDownload(
+                [
+                    'https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap',
+                ],
+                // without it a failed download still builds, with no web font
+                { throwError: true },
+            ),
         ],
 
         css: {
