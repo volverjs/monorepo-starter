@@ -21,6 +21,8 @@ for (const key in packageJson.dependencies) {
     }
 }
 delete packageJson.devDependencies
+// npm does not read the overrides in pnpm-workspace.yaml
+packageJson.overrides = { '@fastify/static': { glob: '^15.0.14' } }
 
 // Every package the bundle still imports must be installable from this
 // manifest. One listed only in devDependencies, or only by a workspace package,
